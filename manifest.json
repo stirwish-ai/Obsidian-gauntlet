@@ -1,0 +1,19 @@
+{
+  "name": "Obsidian Gauntlet",
+  "short_name": "Obsidian",
+  "description": "All-rounder training, diet, calculators, RG ranking, leaderboard & social PWA.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#0c0c11",
+  "theme_color": "#7c3aed",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Crect width='128' height='128' rx='28' fill='%2315151f'/%3E%3Cpolygon points='64,18 104,48 88,108 40,108 24,48' fill='none' stroke='%23a855f7' stroke-width='8'/%3E%3Ccircle cx='64' cy='64' r='16' fill='%23c084fc'/%3E%3C/svg%3E",
+      "sizes": "128x128",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

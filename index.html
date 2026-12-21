@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#7c3aed" />
+  <title>Obsidian Gauntlet v2</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="brand-badge">OG</div>
+      <div>
+        <h1>Obsidian Gauntlet</h1>
+        <small id="netStatus">Checking cache...</small>
+      </div>
+    </div>
+    <div class="rank-pill" id="headerRank">RG-E · 0 XP</div>
+  </header>
+
+  <nav class="subnav" id="subnav">
+    <button class="chip active" data-page="coach">Coach Hub</button>
+    <button class="chip" data-page="calisthenics">Calisthenics</button>
+    <button class="chip" data-page="martial">Martial Arts</button>
+    <button class="chip" data-page="gym">Gym</button>
+    <button class="chip" data-page="diet">Diet (Lean/Bulk)</button>
+    <button class="chip" data-page="calc">Calculators</button>
+    <button class="chip" data-page="ranks">RG Ranks & Board</button>
+    <button class="chip" data-page="social">Social & Chat</button>
+  </nav>
+
+  <main>
+    <section class="page active" id="page-coach">
+      <div class="card">
+        <h2>International All-Rounder Coach</h2>
+        <div class="grid-2" style="margin-top:10px;">
+          <div>
+            <label for="levelSelect">Athlete Level</label>
+            <select id="levelSelect">
+              <option value="Beginner">Beginner (Foundation)</option>
+              <option value="Intermediate">Intermediate (Volume & Speed)</option>
+              <option value="Advanced">Advanced (Peak Conditioning)</option>
+              <option value="Expert">Expert (International Standard)</option>
+            </select>
+          </div>
+          <div>
+            <label for="goalSelect">Primary Goal</label>
+            <select id="goalSelect">
+              <option value="Recomp">All-Rounder Recomp</option>
+              <option value="Lean">Lean Cut</option>
+              <option value="Bulk">Clean Bulk</option>
+            </select>
+          </div>
+        </div>
+        <div id="coachPrescription" class="list-item" style="margin-top:12px;"></div>
+        <button class="btn primary" style="margin-top:12px; width:100%;" onclick="awardXP(120, 'Completed Daily Coach Briefing')">Log Coach Check-in (+120 XP)</button>
+      </div>
+      <div class="card">
+        <h3>Overview Telemetry</h3>
+        <div class="grid-3">
+          <div class="stat"><div class="val" id="statXP">0</div><div class="lbl">Total RG XP</div></div>
+          <div class="stat"><div class="val" id="statStreak">0d</div><div class="lbl">Active Streak</div></div>
+          <div class="stat"><div class="val" id="statSessions">0</div><div class="lbl">Sessions Logged</div></div>
+        </div>
+        <div class="bar-wrap"><div class="bar-fill" id="xpBar" style="width:0%"></div></div>
+        <p class="muted" id="xpNextText" style="margin-top:6px;">0 / 500 XP to next RG tier</p>
+      </div>
+    </section>
+
+    <section class="page" id="page-calisthenics">
+      <div class="card">
+        <h2>Calisthenics Lab</h2>
+        <div id="calisthenicsList"></div>
+        <button class="btn primary" style="margin-top:12px; width:100%;" onclick="awardXP(150, 'Calisthenics Circuit Logged')">Complete Circuit (+150 XP)</button>
+      </div>
+    </section>
+
+    <section class="page" id="page-martial">
+      <div class="card">
+        <h2>Martial Arts & Round Timer</h2>
+        <div class="grid-2">
+          <div class="stat"><div class="val" id="timerDisplay">03:00</div><div class="lbl" id="timerPhase">Ready · Round 1</div></div>
+          <div class="stat"><div class="val" id="roundCount">0 / 5</div><div class="lbl">Rounds Completed</div></div>
+        </div>
+        <div class="grid-3" style="margin-top:10px;">
+          <button class="btn primary" onclick="toggleTimer()">Start / Pause</button>
+          <button class="btn" onclick="resetTimer()">Reset</button>
+          <button class="btn" onclick="awardXP(140, 'Martial Arts Round Logged')">+140 XP</button>
+        </div>
+        <div id="martialDrills" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-gym">
+      <div class="card">
+        <h2>Gym Strength Logger</h2>
+        <div class="grid-2">
+          <div><label for="liftName">Exercise</label><input id="liftName" placeholder="e.g. Leg Press" /></div>
+          <div><label for="liftLoad">Sets × Reps @ kg</label><input id="liftLoad" placeholder="e.g. 3×17 @ 200kg" /></div>
+        </div>
+        <button class="btn primary" style="margin-top:12px; width:100%;" onclick="addLift()">Save Lift (+130 XP)</button>
+        <div id="liftHistory"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-diet">
+      <div class="card">
+        <h2>Diet Protocols</h2>
+        <div class="grid-3" style="margin-bottom:10px;">
+          <button class="chip active" data-diet="lean" onclick="setDiet('lean', this)">Lean Cut</button>
+          <button class="chip" data-diet="bulk" onclick="setDiet('bulk', this)">Clean Bulk</button>
+          <button class="chip" data-diet="recomp" onclick="setDiet('recomp', this)">Recomp</button>
+        </div>
+        <div id="dietPlan"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-calc">
+      <div class="card">
+        <h2>Performance Calculators</h2>
+        <div class="grid-2">
+          <div><label for="calcWeight">Weight (kg)</label><input id="calcWeight" type="number" value="65" /></div>
+          <div><label for="calcHeight">Height (cm)</label><input id="calcHeight" type="number" value="175" /></div>
+          <div><label for="calcAge">Age</label><input id="calcAge" type="number" value="16" /></div>
+          <div>
+            <label for="calcActivity">Activity</label>
+            <select id="calcActivity">
+              <option value="1.375">Light (1.375)</option>
+              <option value="1.55" selected>Moderate (1.55)</option>
+              <option value="1.725">High (1.725)</option>
+            </select>
+          </div>
+          <div><label for="calcLiftWt">1RM Weight (kg)</label><input id="calcLiftWt" type="number" value="80" /></div>
+          <div><label for="calcReps">Reps</label><input id="calcReps" type="number" value="5" /></div>
+        </div>
+        <button class="btn primary" style="margin-top:12px; width:100%;" onclick="runCalculators()">Calculate TDEE, Macros & 1RM</button>
+        <div id="calcOutput" style="margin-top:10px;"></div>
+      </div>
+    </section>
+
+    <section class="page" id="page-ranks">
+      <div class="card"><h2>RG Ranking System</h2><div id="rankLadder"></div></div>
+      <div class="card"><h3>National Leaderboard</h3><div id="leaderboardList"></div></div>
+    </section>
+
+    <section class="page" id="page-social">
+      <div class="card">
+        <h2>Social & Friend Chat</h2>
+        <label for="myHandle">Your @username</label>
+        <div style="display:flex; gap:8px;"><input id="myHandle" /><button class="btn" onclick="saveHandle()">Save</button></div>
+        <label for="friendHandle">Add Friend</label>
+        <div style="display:flex; gap:8px;"><input id="friendHandle" placeholder="@rival_name" /><button class="btn primary" onclick="addFriend()">Add</button></div>
+        <div id="friendList"></div>
+        <div class="chat-box" id="chatBox"></div>
+        <div style="display:flex; gap:8px;"><input id="chatInput" placeholder="Message..." /><button class="btn primary" onclick="sendChat()">Send</button></div>
+      </div>
+    </section>
+  </main>
+
+  <nav class="bottom-nav">
+    <button class="nav-btn active" data-page="coach">Coach</button>
+    <button class="nav-btn" data-page="calisthenics">Calis</button>
+    <button class="nav-btn" data-page="gym">Gym</button>
+    <button class="nav-btn" data-page="calc">Calc</button>
+    <button class="nav-btn" data-page="social">Social</button>
+  </nav>
+  <div class="toast" id="toast"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
